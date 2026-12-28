@@ -80,7 +80,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
   }
 
   return (
-    <form onSubmit={(event) => void onSubmit(event)} className="space-y-5 rounded-[2rem] border border-line bg-surface p-5">
+    <form onSubmit={(event) => void onSubmit(event)} className="soft-card space-y-5 rounded-[2rem] p-5">
       <fieldset>
         <legend className="mb-2 font-medium">{t("log.periodStatus")}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -170,7 +170,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
       {message ? <p className="text-sm text-fertile">{message}</p> : null}
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <button type="submit" className="h-12 rounded-full bg-accent px-6 font-medium text-white">
+        <button type="submit" className="btn-primary">
           {t("log.save")}
         </button>
         <button type="button" onClick={() => void onDelete()} className="h-12 rounded-full border border-line px-6">

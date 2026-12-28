@@ -17,7 +17,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader titleKey="settings.title" />
-      <section className="max-w-lg space-y-5 rounded-[2rem] border border-line bg-surface p-6">
+      <section className="soft-card max-w-lg space-y-5 rounded-[2rem] p-6">
         <label className="block">
           <span className="mb-1 block text-sm">{t("settings.language")}</span>
           <select
@@ -44,7 +44,7 @@ export default function SettingsPage() {
         {message ? <p className="text-sm text-fertile">{message}</p> : null}
         <button
           type="button"
-          className="h-12 rounded-full bg-accent px-6 text-white"
+          className="btn-primary"
           onClick={() => setMessage(t("settings.saved"))}
         >
           {t("settings.save")}

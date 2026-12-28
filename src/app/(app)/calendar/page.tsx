@@ -28,7 +28,7 @@ export default function CalendarPage() {
         selected={selected}
         onSelect={setSelected}
       />
-      <div className="rounded-3xl border border-line bg-surface p-5">
+      <div className="soft-card rounded-3xl p-5">
         <p className="text-sm text-muted">{t("calendar.selectedDay")}</p>
         <p className="mt-1 text-lg font-semibold">{formatDate(selected)}</p>
         <Link href={`/log?date=${selected}`} className="mt-4 inline-flex text-accent">

@@ -25,12 +25,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-background/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line/60 bg-background/80 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
             <img src="/logo.svg" alt="" className="h-10 w-10 shrink-0 rounded-2xl" />
             <span className="min-w-0">
-              <span className="block truncate font-semibold">{t("brand.name")}</span>
+              <span className="font-display block truncate font-semibold">{t("brand.name")}</span>
               <span className="hidden truncate text-xs text-muted md:block">{t("brand.tagline")}</span>
             </span>
           </Link>
@@ -49,7 +49,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 gap-6 px-4 py-6">
         <aside className="hidden w-60 shrink-0 md:block">
-          <nav className="sticky top-24 space-y-1 rounded-3xl border border-line bg-surface p-3">
+          <nav className="soft-card sticky top-24 space-y-1 rounded-[1.8rem] p-3">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
               return (
@@ -69,7 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="min-w-0 flex-1 pb-36 md:pb-6">{children}</main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 overflow-x-auto border-t border-line bg-surface/95 px-2 py-2 md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 overflow-x-auto border-t border-line/70 bg-surface/95 px-2 py-2 md:hidden">
         <div className="flex min-w-max gap-1 text-center text-[11px]">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;

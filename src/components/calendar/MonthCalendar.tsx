@@ -36,7 +36,7 @@ export function MonthCalendar({ logs, insights, selected, onSelect }: Props) {
   }
 
   return (
-    <section className="rounded-[2rem] border border-line bg-surface p-4 md:p-6">
+    <section className="soft-card rounded-[2rem] p-4 md:p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
         <button
           type="button"

@@ -2,12 +2,20 @@
 
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { SoftIcon } from "@/components/ui/SoftIcon";
 import { StatusCard } from "@/components/ui/StatusCard";
 import { useDateLabel } from "@/hooks/useDateLabel";
 import { useInsights } from "@/hooks/useInsights";
-import { todayIso } from "@/lib/calendar/iso";
-import { diffDays } from "@/lib/calendar/iso";
+import { diffDays, todayIso } from "@/lib/calendar/iso";
+
+const TILES = [
+  { href: "/calendar", key: "calendar", tone: "pink", icon: "📅" },
+  { href: "/log", key: "log", tone: "mint", icon: "💗" },
+  { href: "/reminders", key: "reminders", tone: "peach", icon: "♨️" },
+  { href: "/stats", key: "stats", tone: "lavender", icon: "🌸" },
+  { href: "/history", key: "history", tone: "mint", icon: "📖" },
+  { href: "/prediction", key: "prediction", tone: "pink", icon: "🔮" },
+] as const;
 
 export default function DashboardPage() {
   const { t } = useTranslation();
@@ -27,8 +35,28 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader titleKey="dashboard.title" />
-      <p className="text-muted">{t("dashboard.welcome", { name: data.user.name })}</p>
+      <div className="soft-card rounded-[2rem] p-6">
+        <p className="font-display text-3xl font-semibold">
+          {t("brand.name")} <span className="text-accent">♡</span>
+        </p>
+        <p className="mt-1 text-sm text-muted">{t("brand.tagline")}</p>
+        <h1 className="mt-5 text-2xl font-semibold">{t("dashboard.hello")}</h1>
+        <p className="mt-1 text-muted">{t("dashboard.welcome", { name: data.user.name })}</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {TILES.map((tile) => (
+          <Link
+            key={tile.href}
+            href={tile.href}
+            className="soft-card flex flex-col items-center rounded-[1.6rem] px-3 py-5 text-center"
+          >
+            <SoftIcon tone={tile.tone}>{tile.icon}</SoftIcon>
+            <span className="mt-3 text-sm font-medium">{t(`nav.${tile.key}`)}</span>
+          </Link>
+        ))}
+      </div>
+
       <div className="grid gap-4 md:grid-cols-2">
         <StatusCard label={t("dashboard.today")} value={formatDate(today)} />
         <StatusCard
@@ -52,11 +80,17 @@ export default function DashboardPage() {
           value={todayLog ? t("dashboard.logged") : t("dashboard.notLogged")}
         />
       </div>
+
+      <div className="soft-card rounded-[1.8rem] p-5">
+        <p className="font-semibold">{t("dashboard.tipTitle")}</p>
+        <p className="mt-2 leading-7 text-muted">{t("dashboard.tipBody")}</p>
+      </div>
+
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Link href="/log" className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-white">
+        <Link href="/log" className="btn-primary">
           {t("dashboard.openLog")}
         </Link>
-        <Link href="/calendar" className="inline-flex h-12 items-center justify-center rounded-full border border-line px-6">
+        <Link href="/calendar" className="btn-ghost">
           {t("dashboard.openCalendar")}
         </Link>
       </div>

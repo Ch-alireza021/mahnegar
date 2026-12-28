@@ -85,7 +85,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-12">
         <form
           onSubmit={(event) => void onSubmit(event)}
-          className="rounded-[2rem] border border-line bg-surface p-8 shadow-[var(--shadow)]"
+          className="soft-card rounded-[2rem] p-8"
         >
           <h1 className="text-2xl font-semibold">
             {mode === "login" ? t("auth.loginTitle") : t("auth.registerTitle")}
@@ -135,7 +135,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <button
             type="submit"
             disabled={pending}
-            className="mt-6 h-12 w-full rounded-full bg-accent font-medium text-white disabled:opacity-60"
+            className="btn-primary mt-6 w-full disabled:opacity-60"
           >
             {pending
               ? t("common.loading")
