@@ -65,6 +65,8 @@ Stored dates are ISO Gregorian `YYYY-MM-DD`. Display uses Jalali for Persian by 
 
 The interface follows a soft wellness look: cream background, blush and lavender cards, rounded tiles, and a calm landing page. Brand names stay MahNegar / ماه‌نگار.
 
+Each signed-in section has its own cheerful pastel theme, banner emoji, and accent color. Daily log option cards use feeling icons, including a hot water bottle for abdominal pain. Persian UI uses the rounded Baloo Bhaijaan 2 font.
+
 ## Medical boundary
 
 MahNegar is a wellness awareness tool. Copy in both languages states that predictions are estimates and not medical advice.

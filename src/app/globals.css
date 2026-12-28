@@ -40,9 +40,9 @@
   --color-period: var(--period);
   --color-fertile: var(--fertile);
   --color-predicted: var(--predicted);
-  --font-sans: var(--font-vazirmatn);
+  --font-sans: var(--font-baloo);
   --font-en: var(--font-inter);
-  --font-display: var(--font-playfair);
+  --font-display: var(--font-baloo);
 }
 
 html {
@@ -58,7 +58,11 @@ body {
     radial-gradient(circle at 80% 88%, rgba(191, 227, 214, 0.4), transparent 24%),
     var(--background);
   color: var(--foreground);
-  font-family: var(--font-vazirmatn), Tahoma, sans-serif;
+  font-family: var(--font-baloo), "Segoe UI", Tahoma, sans-serif;
+}
+
+html[lang="fa"] .font-display {
+  font-family: var(--font-baloo), "Segoe UI", Tahoma, sans-serif;
 }
 
 html[lang="en"] body {
@@ -67,6 +71,60 @@ html[lang="en"] body {
 
 html[lang="en"] .font-display {
   font-family: var(--font-playfair), Georgia, serif;
+}
+
+[data-section="dashboard"] {
+  --accent: #e56b8c;
+  --accent-strong: #c45374;
+  --accent-soft: #ffd6e4;
+}
+
+[data-section="calendar"] {
+  --accent: #8b6ad6;
+  --accent-strong: #6d4fb8;
+  --accent-soft: #e4d4ff;
+}
+
+[data-section="log"] {
+  --accent: #e0678c;
+  --accent-strong: #c24d72;
+  --accent-soft: #ffd0df;
+}
+
+[data-section="history"] {
+  --accent: #b06ad4;
+  --accent-strong: #8d4fb3;
+  --accent-soft: #edd9ff;
+}
+
+[data-section="stats"] {
+  --accent: #3fa98a;
+  --accent-strong: #2d8a70;
+  --accent-soft: #c9eedf;
+}
+
+[data-section="prediction"] {
+  --accent: #e0914a;
+  --accent-strong: #c47632;
+  --accent-soft: #ffdcb8;
+}
+
+[data-section="reminders"] {
+  --accent: #ef7d5a;
+  --accent-strong: #d46342;
+  --accent-soft: #ffd3b5;
+}
+
+[data-section="profile"] {
+  --accent: #e06a96;
+  --accent-strong: #c2507c;
+  --accent-soft: #ffd0e0;
+}
+
+[data-section="settings"] {
+  --accent: #7d6ad4;
+  --accent-strong: #6352b8;
+  --accent-soft: #ddd4ff;
 }
 
 * {
@@ -97,11 +155,11 @@ textarea {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(180deg, #e392ab, #d97896);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, white), var(--accent));
   padding: 0 1.5rem;
   font-weight: 600;
   color: white;
-  box-shadow: 0 10px 20px rgba(217, 120, 150, 0.28);
+  box-shadow: 0 10px 20px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .btn-ghost {

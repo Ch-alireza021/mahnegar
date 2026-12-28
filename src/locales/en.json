@@ -250,6 +250,17 @@
     "days": "days",
     "optional": "Optional"
   },
+  "theme": {
+    "dashboard": "A bright little day for taking care of you ✨",
+    "calendar": "Flip through your calendar with ease 💜",
+    "log": "Every feeling today matters. Log it with a cute icon 💗",
+    "history": "Look back on your cycles with a smile 📖",
+    "stats": "See your patterns in color and energy 🌈",
+    "prediction": "Guess the coming days with calm confidence 🔮",
+    "reminders": "A gentle nudge to check in with yourself 🔔",
+    "profile": "This space is yours, soft and familiar 🌸",
+    "settings": "Set the look and calendar the way you like 🎀"
+  },
   "meta": {
     "title": "MahNegar | Smart Menstrual Cycle & Wellness Companion",
     "description": "MahNegar is a bilingual web app for cycle tracking, daily logs, Jalali and Gregorian calendars, prediction, and wellness reports.",

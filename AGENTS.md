@@ -18,4 +18,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## MahNegar SEO and metadata
 
-Keep public titles, descriptions, Open Graph, robots, and sitemap aligned with `agent.md`. Default language is Persian. Do not put untranslated UI strings in components. Stored dates stay ISO and language-independent.
+Keep public titles, descriptions, Open Graph, robots, and sitemap aligned with `agent.md`. Default language is Persian. Do not put untranslated UI strings in components. Stored dates stay ISO and language-independent. Persian UI uses Baloo Bhaijaan 2. Each app section keeps its own cheerful theme and feeling icons.

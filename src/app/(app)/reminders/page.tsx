@@ -57,7 +57,10 @@ export default function RemindersPage() {
       <form onSubmit={(event) => void onSubmit(event)} className="soft-card max-w-lg space-y-4 rounded-[2rem] p-6">
         {items.map((item) => (
           <div key={item.type} className="rounded-2xl border border-line p-4">
-            <p className="font-medium">
+            <p className="flex items-center gap-2 font-medium">
+              <span className="text-2xl" aria-hidden="true">
+                {item.type === "period_start" ? "🌸" : "📝"}
+              </span>
               {item.type === "period_start" ? t("reminders.periodStart") : t("reminders.dailyLog")}
             </p>
             <label className="mt-3 flex items-center gap-2 text-sm">

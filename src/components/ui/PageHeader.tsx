@@ -1,8 +1,12 @@
 "use client";
 
-import { useTranslation } from "react-i18next";
+import { usePathname } from "next/navigation";
+import { SectionBanner } from "@/components/ui/SectionBanner";
+import { sectionFromPath } from "@/lib/theme/sections";
 
 export function PageHeader({ titleKey }: { titleKey: string }) {
-  const { t } = useTranslation();
-  return <h1 className="font-display text-3xl font-semibold">{t(titleKey)}</h1>;
+  const pathname = usePathname();
+  const section = sectionFromPath(pathname);
+  void titleKey;
+  return <SectionBanner section={section} />;
 }

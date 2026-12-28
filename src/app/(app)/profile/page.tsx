@@ -40,7 +40,7 @@ export default function ProfilePage() {
       <PageHeader titleKey="profile.title" />
       <form onSubmit={(event) => void onSubmit(event)} className="soft-card max-w-lg space-y-4 rounded-[2rem] p-6">
         <label className="block">
-          <span className="mb-1 block text-sm">{t("profile.name")}</span>
+          <span className="mb-1 block text-sm">🌸 {t("profile.name")}</span>
           <input value={name} onChange={(event) => setName(event.target.value)} className="h-12 w-full rounded-2xl border border-line bg-background px-4" />
         </label>
         <label className="block">

@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { ReminderWatcher } from "@/components/reminders/ReminderWatcher";
+import { NAV_EMOJI, SECTION_THEMES, sectionFromPath } from "@/lib/theme/sections";
 
 const NAV_ITEMS = [
   { href: "/dashboard", key: "dashboard" },
@@ -22,10 +23,12 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const pathname = usePathname();
+  const section = sectionFromPath(pathname);
+  const theme = SECTION_THEMES[section];
 
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="sticky top-0 z-30 border-b border-line/60 bg-background/80 backdrop-blur">
+    <div data-section={section} className={`flex min-h-full flex-1 flex-col bg-linear-to-b ${theme.wash}`}>
+      <header className="sticky top-0 z-30 border-b border-line/60 bg-surface/75 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
             <img src="/logo.svg" alt="" className="h-10 w-10 shrink-0 rounded-2xl" />
@@ -56,10 +59,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`block rounded-2xl px-3 py-2 text-sm ${
+                  className={`flex items-center gap-2 rounded-2xl px-3 py-2 text-sm ${
                     active ? "bg-accent-soft font-medium text-accent-strong" : "text-muted"
                   }`}
                 >
+                  <span aria-hidden="true">{NAV_EMOJI[item.key]}</span>
                   {t(`nav.${item.key}`)}
                 </Link>
               );
@@ -77,8 +81,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-2xl px-3 py-2 ${active ? "bg-accent-soft text-accent-strong" : "text-muted"}`}
+                className={`flex flex-col items-center rounded-2xl px-3 py-2 ${
+                  active ? "bg-accent-soft text-accent-strong" : "text-muted"
+                }`}
               >
+                <span className="text-base" aria-hidden="true">
+                  {NAV_EMOJI[item.key]}
+                </span>
                 {t(`nav.${item.key}`)}
               </Link>
             );

@@ -26,7 +26,8 @@ export default function HistoryPage() {
             .reverse()
             .map((period, index) => (
               <article key={period.start} className="soft-card rounded-3xl p-5">
-                <h2 className="font-semibold">
+                <h2 className="flex items-center gap-2 font-semibold">
+                  <span aria-hidden="true">🌸</span>
                   {t("history.cycle", { index: data.insights.periods.length - index })}
                 </h2>
                 <dl className="mt-3 grid gap-2 text-sm md:grid-cols-2">

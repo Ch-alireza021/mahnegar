@@ -3,6 +3,7 @@
 import { signOut } from "next-auth/react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ChoiceCard } from "@/components/ui/ChoiceCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCalendarController } from "@/components/providers/CalendarProvider";
 import { useLocaleController } from "@/components/providers/LocaleProvider";
@@ -18,29 +19,41 @@ export default function SettingsPage() {
     <div className="space-y-6">
       <PageHeader titleKey="settings.title" />
       <section className="soft-card max-w-lg space-y-5 rounded-[2rem] p-6">
-        <label className="block">
-          <span className="mb-1 block text-sm">{t("settings.language")}</span>
-          <select
-            value={locale}
-            onChange={(event) => void setLocale(event.target.value as Locale)}
-            className="h-12 w-full rounded-2xl border border-line bg-background px-4"
-          >
-            <option value="fa">{t("language.fa")}</option>
-            <option value="en">{t("language.en")}</option>
-          </select>
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-sm">{t("settings.calendar")}</span>
-          <select
-            value={calendar}
-            onChange={(event) => void setCalendar(event.target.value as CalendarSystem, true)}
-            className="h-12 w-full rounded-2xl border border-line bg-background px-4"
-          >
-            <option value="jalali">{t("settings.jalali")}</option>
-            <option value="gregorian">{t("settings.gregorian")}</option>
-          </select>
+        <div>
+          <p className="mb-2 text-sm font-semibold">{t("settings.language")}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <ChoiceCard
+              icon="🇮🇷"
+              label={t("language.fa")}
+              selected={locale === "fa"}
+              onClick={() => void setLocale("fa" as Locale)}
+            />
+            <ChoiceCard
+              icon="🇬🇧"
+              label={t("language.en")}
+              selected={locale === "en"}
+              onClick={() => void setLocale("en" as Locale)}
+            />
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-sm font-semibold">{t("settings.calendar")}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <ChoiceCard
+              icon="🌙"
+              label={t("settings.jalali")}
+              selected={calendar === "jalali"}
+              onClick={() => void setCalendar("jalali" as CalendarSystem, true)}
+            />
+            <ChoiceCard
+              icon="📅"
+              label={t("settings.gregorian")}
+              selected={calendar === "gregorian"}
+              onClick={() => void setCalendar("gregorian" as CalendarSystem, true)}
+            />
+          </div>
           <span className="mt-2 block text-sm text-muted">{t("settings.calendarHint")}</span>
-        </label>
+        </div>
         {message ? <p className="text-sm text-fertile">{message}</p> : null}
         <button
           type="button"
