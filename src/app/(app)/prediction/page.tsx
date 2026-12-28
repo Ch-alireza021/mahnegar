@@ -24,13 +24,13 @@ export default function PredictionPage() {
         <p className="text-muted">{t("prediction.empty")}</p>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          <StatusCard label={t("prediction.nextPeriod")} value={formatDate(insights.nextPeriodStart)} />
+          <StatusCard label={`🌸 ${t("prediction.nextPeriod")}`} value={formatDate(insights.nextPeriodStart)} />
           <StatusCard
-            label={t("prediction.ovulation")}
+            label={`🌕 ${t("prediction.ovulation")}`}
             value={insights.ovulationDate ? formatDate(insights.ovulationDate) : "-"}
           />
           <StatusCard
-            label={t("prediction.fertileWindow")}
+            label={`🌿 ${t("prediction.fertileWindow")}`}
             value={
               insights.fertileStart && insights.fertileEnd
                 ? `${formatDate(insights.fertileStart)} – ${formatDate(insights.fertileEnd)}`

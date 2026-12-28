@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import { SectionBanner } from "@/components/ui/SectionBanner";
 import { SoftIcon } from "@/components/ui/SoftIcon";
 import { StatusCard } from "@/components/ui/StatusCard";
+import { NAV_EMOJI } from "@/lib/theme/sections";
 import { useDateLabel } from "@/hooks/useDateLabel";
 import { useInsights } from "@/hooks/useInsights";
 import { diffDays, todayIso } from "@/lib/calendar/iso";
 
 const TILES = [
-  { href: "/calendar", key: "calendar", tone: "pink", icon: "📅" },
-  { href: "/log", key: "log", tone: "mint", icon: "💗" },
-  { href: "/reminders", key: "reminders", tone: "peach", icon: "♨️" },
-  { href: "/stats", key: "stats", tone: "lavender", icon: "🌸" },
-  { href: "/history", key: "history", tone: "mint", icon: "📖" },
-  { href: "/prediction", key: "prediction", tone: "pink", icon: "🔮" },
+  { href: "/calendar", key: "calendar", tone: "lavender", icon: NAV_EMOJI.calendar },
+  { href: "/log", key: "log", tone: "pink", icon: NAV_EMOJI.log },
+  { href: "/reminders", key: "reminders", tone: "peach", icon: NAV_EMOJI.reminders },
+  { href: "/stats", key: "stats", tone: "mint", icon: NAV_EMOJI.stats },
+  { href: "/history", key: "history", tone: "lavender", icon: NAV_EMOJI.history },
+  { href: "/prediction", key: "prediction", tone: "peach", icon: NAV_EMOJI.prediction },
 ] as const;
 
 export default function DashboardPage() {
@@ -35,6 +37,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <SectionBanner section="dashboard" />
       <div className="soft-card rounded-[2rem] p-6">
         <p className="font-display text-3xl font-semibold">
           {t("brand.name")} <span className="text-accent">♡</span>

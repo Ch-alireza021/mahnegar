@@ -2,6 +2,14 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ChoiceCard } from "@/components/ui/ChoiceCard";
+import { HotWaterBottleIcon } from "@/components/ui/HotWaterBottleIcon";
+import {
+  FLOW_EMOJI,
+  MOOD_EMOJI,
+  PERIOD_EMOJI,
+  SYMPTOM_EMOJI,
+} from "@/lib/theme/sections";
 import {
   FLOW_LEVELS,
   MOODS,
@@ -80,84 +88,77 @@ export function DailyLogForm({ date, onSaved }: Props) {
   }
 
   return (
-    <form onSubmit={(event) => void onSubmit(event)} className="soft-card space-y-5 rounded-[2rem] p-5">
+    <form onSubmit={(event) => void onSubmit(event)} className="soft-card space-y-6 rounded-[2rem] p-5">
       <fieldset>
-        <legend className="mb-2 font-medium">{t("log.periodStatus")}</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <legend className="mb-3 text-lg font-bold">{t("log.periodStatus")}</legend>
+        <div className="grid grid-cols-2 gap-3">
           {PERIOD_STATUSES.map((status) => (
-            <label key={status} className="flex items-center gap-2 rounded-2xl border border-line px-3 py-2">
-              <input
-                type="radio"
-                name="periodStatus"
-                checked={periodStatus === status}
-                onChange={() => setPeriodStatus(status)}
-              />
-              {t(`periodStatus.${status}`)}
-            </label>
+            <ChoiceCard
+              key={status}
+              icon={PERIOD_EMOJI[status]}
+              label={t(`periodStatus.${status}`)}
+              selected={periodStatus === status}
+              onClick={() => setPeriodStatus(status)}
+            />
           ))}
         </div>
       </fieldset>
 
       {periodStatus !== "none" ? (
         <fieldset>
-          <legend className="mb-2 font-medium">{t("log.flow")}</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <legend className="mb-3 text-lg font-bold">{t("log.flow")}</legend>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {FLOW_LEVELS.map((level) => (
-              <label key={level} className="flex items-center gap-2 rounded-2xl border border-line px-3 py-2">
-                <input
-                  type="radio"
-                  name="flow"
-                  checked={flow === level}
-                  onChange={() => setFlow(level)}
-                />
-                {t(`flow.${level}`)}
-              </label>
+              <ChoiceCard
+                key={level}
+                icon={FLOW_EMOJI[level]}
+                label={t(`flow.${level}`)}
+                selected={flow === level}
+                onClick={() => setFlow(level)}
+              />
             ))}
           </div>
         </fieldset>
       ) : null}
 
       <fieldset>
-        <legend className="mb-2 font-medium">{t("log.symptoms")}</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <legend className="mb-3 text-lg font-bold">{t("log.symptoms")}</legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {SYMPTOMS.map((symptom) => (
-            <label key={symptom} className="flex items-center gap-2 rounded-2xl border border-line px-3 py-2">
-              <input
-                type="checkbox"
-                checked={symptoms.includes(symptom)}
-                onChange={() =>
-                  setSymptoms((current) =>
-                    current.includes(symptom)
-                      ? current.filter((item) => item !== symptom)
-                      : [...current, symptom],
-                  )
-                }
-              />
-              {t(`symptoms.${symptom}`)}
-            </label>
+            <ChoiceCard
+              key={symptom}
+              icon={symptom === "abdominal_pain" ? <HotWaterBottleIcon /> : SYMPTOM_EMOJI[symptom]}
+              label={t(`symptoms.${symptom}`)}
+              selected={symptoms.includes(symptom)}
+              onClick={() =>
+                setSymptoms((current) =>
+                  current.includes(symptom)
+                    ? current.filter((item) => item !== symptom)
+                    : [...current, symptom],
+                )
+              }
+            />
           ))}
         </div>
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 font-medium">{t("log.mood")}</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <legend className="mb-3 text-lg font-bold">{t("log.mood")}</legend>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {MOODS.map((item) => (
-            <label key={item} className="flex items-center gap-2 rounded-2xl border border-line px-3 py-2">
-              <input
-                type="radio"
-                name="mood"
-                checked={mood === item}
-                onChange={() => setMood(item)}
-              />
-              {t(`mood.${item}`)}
-            </label>
+            <ChoiceCard
+              key={item}
+              icon={MOOD_EMOJI[item]}
+              label={t(`mood.${item}`)}
+              selected={mood === item}
+              onClick={() => setMood(item)}
+            />
           ))}
         </div>
       </fieldset>
 
       <label className="block">
-        <span className="mb-1 block font-medium">{t("log.notes")}</span>
+        <span className="mb-2 block text-lg font-bold">📝 {t("log.notes")}</span>
         <textarea
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
@@ -171,7 +172,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <button type="submit" className="btn-primary">
-          {t("log.save")}
+          💾 {t("log.save")}
         </button>
         <button type="button" onClick={() => void onDelete()} className="h-12 rounded-full border border-line px-6">
           {t("log.delete")}
