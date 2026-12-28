@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Baloo_Bhaijaan_2, Inter, Playfair_Display } from "next/font/google";
+import { Baloo_Bhaijaan_2, Inter, Playfair_Display, Vazirmatn } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
 
@@ -19,6 +19,12 @@ const inter = Inter({
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
+  display: "swap",
+});
+
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+  variable: "--font-vazirmatn",
   display: "swap",
 });
 
@@ -67,7 +73,9 @@ export default function RootLayout({
     <html
       lang="fa"
       dir="rtl"
-      className={`${baloo.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}
+      data-palette="blossom"
+      data-audience="young"
+      className={`${baloo.variable} ${vazirmatn.variable} ${inter.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <AppProviders>{children}</AppProviders>

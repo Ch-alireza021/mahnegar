@@ -5,25 +5,28 @@ import { useTranslation } from "react-i18next";
 import { SectionBanner } from "@/components/ui/SectionBanner";
 import { SoftIcon } from "@/components/ui/SoftIcon";
 import { StatusCard } from "@/components/ui/StatusCard";
-import { NAV_EMOJI } from "@/lib/theme/sections";
+import { useThemeController } from "@/components/providers/ThemeProvider";
+import { PALETTES } from "@/lib/theme/palettes";
+import { MATURE_NAV_EMOJI, NAV_EMOJI } from "@/lib/theme/sections";
 import { useDateLabel } from "@/hooks/useDateLabel";
 import { useInsights } from "@/hooks/useInsights";
 import { diffDays, todayIso } from "@/lib/calendar/iso";
-
-const TILES = [
-  { href: "/calendar", key: "calendar", tone: "lavender", icon: NAV_EMOJI.calendar },
-  { href: "/log", key: "log", tone: "pink", icon: NAV_EMOJI.log },
-  { href: "/reminders", key: "reminders", tone: "peach", icon: NAV_EMOJI.reminders },
-  { href: "/stats", key: "stats", tone: "mint", icon: NAV_EMOJI.stats },
-  { href: "/history", key: "history", tone: "lavender", icon: NAV_EMOJI.history },
-  { href: "/prediction", key: "prediction", tone: "peach", icon: NAV_EMOJI.prediction },
-] as const;
 
 export default function DashboardPage() {
   const { t } = useTranslation();
   const formatDate = useDateLabel();
   const { data, loading } = useInsights();
+  const { palette } = useThemeController();
   const today = todayIso();
+  const icons = PALETTES[palette].audience === "mature" ? MATURE_NAV_EMOJI : NAV_EMOJI;
+  const tiles = [
+    { href: "/calendar", key: "calendar", tone: "lavender" as const, icon: icons.calendar },
+    { href: "/log", key: "log", tone: "pink" as const, icon: icons.log },
+    { href: "/reminders", key: "reminders", tone: "peach" as const, icon: icons.reminders },
+    { href: "/stats", key: "stats", tone: "mint" as const, icon: icons.stats },
+    { href: "/history", key: "history", tone: "lavender" as const, icon: icons.history },
+    { href: "/prediction", key: "prediction", tone: "peach" as const, icon: icons.prediction },
+  ];
 
   if (loading || !data) {
     return <p>{t("common.loading")}</p>;
@@ -48,7 +51,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-        {TILES.map((tile) => (
+        {tiles.map((tile) => (
           <Link
             key={tile.href}
             href={tile.href}

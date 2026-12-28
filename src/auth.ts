@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { findUserByEmail } from "@/lib/db/users";
 import { verifyPassword } from "@/lib/auth/password";
-import { isCalendarSystem, isLocale } from "@/types/domain";
+import { isCalendarSystem, isLocale, isPaletteId } from "@/types/domain";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
@@ -38,6 +38,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           name: user.name,
           locale: user.locale,
           calendar: user.calendar,
+          theme: isPaletteId(String(user.theme ?? "blossom")) ? user.theme : "blossom",
         };
       },
     }),
@@ -48,6 +49,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.id = user.id;
         token.locale = user.locale;
         token.calendar = user.calendar;
+        token.theme = user.theme;
       }
 
       if (trigger === "update" && session) {
@@ -56,6 +58,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
         if (typeof session.calendar === "string" && isCalendarSystem(session.calendar)) {
           token.calendar = session.calendar;
+        }
+        if (typeof session.theme === "string" && isPaletteId(session.theme)) {
+          token.theme = session.theme;
         }
         if (typeof session.name === "string") {
           token.name = session.name;
@@ -68,9 +73,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (session.user) {
         const locale = String(token.locale ?? "fa");
         const calendar = String(token.calendar ?? "jalali");
+        const theme = String(token.theme ?? "blossom");
         session.user.id = String(token.id ?? "");
         session.user.locale = isLocale(locale) ? locale : "fa";
         session.user.calendar = isCalendarSystem(calendar) ? calendar : "jalali";
+        session.user.theme = isPaletteId(theme) ? theme : "blossom";
       }
       return session;
     },

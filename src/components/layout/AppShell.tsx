@@ -5,8 +5,15 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { useThemeController } from "@/components/providers/ThemeProvider";
 import { ReminderWatcher } from "@/components/reminders/ReminderWatcher";
-import { NAV_EMOJI, SECTION_THEMES, sectionFromPath } from "@/lib/theme/sections";
+import { PALETTES } from "@/lib/theme/palettes";
+import {
+  MATURE_NAV_EMOJI,
+  NAV_EMOJI,
+  getSectionTheme,
+  sectionFromPath,
+} from "@/lib/theme/sections";
 
 const NAV_ITEMS = [
   { href: "/dashboard", key: "dashboard" },
@@ -23,11 +30,23 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   const pathname = usePathname();
+  const { palette } = useThemeController();
   const section = sectionFromPath(pathname);
-  const theme = SECTION_THEMES[section];
+  const theme = getSectionTheme(palette, section);
+  const mature = PALETTES[palette].audience === "mature";
+  const navEmoji = mature ? MATURE_NAV_EMOJI : NAV_EMOJI;
 
   return (
-    <div data-section={section} className={`flex min-h-full flex-1 flex-col bg-linear-to-b ${theme.wash}`}>
+    <div
+      data-section={section}
+      className="flex min-h-full flex-1 flex-col"
+      style={{
+        background: theme.wash,
+        ["--accent" as string]: theme.accent,
+        ["--accent-strong" as string]: theme.accentStrong,
+        ["--accent-soft" as string]: theme.accentSoft,
+      }}
+    >
       <header className="sticky top-0 z-30 border-b border-line/60 bg-surface/75 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
@@ -63,7 +82,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     active ? "bg-accent-soft font-medium text-accent-strong" : "text-muted"
                   }`}
                 >
-                  <span aria-hidden="true">{NAV_EMOJI[item.key]}</span>
+                  <span aria-hidden="true">{navEmoji[item.key]}</span>
                   {t(`nav.${item.key}`)}
                 </Link>
               );
@@ -86,7 +105,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 <span className="text-base" aria-hidden="true">
-                  {NAV_EMOJI[item.key]}
+                  {navEmoji[item.key]}
                 </span>
                 {t(`nav.${item.key}`)}
               </Link>
