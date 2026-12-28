@@ -52,11 +52,7 @@ html {
 
 body {
   min-height: 100%;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(217, 200, 239, 0.55), transparent 28%),
-    radial-gradient(circle at 88% 12%, rgba(248, 220, 230, 0.7), transparent 26%),
-    radial-gradient(circle at 80% 88%, rgba(191, 227, 214, 0.4), transparent 24%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-baloo), "Segoe UI", Tahoma, sans-serif;
 }
@@ -73,58 +69,48 @@ html[lang="en"] .font-display {
   font-family: var(--font-playfair), Georgia, serif;
 }
 
-[data-section="dashboard"] {
-  --accent: #e56b8c;
-  --accent-strong: #c45374;
-  --accent-soft: #ffd6e4;
+html[data-audience="mature"] {
+  font-size: 17.5px;
 }
 
-[data-section="calendar"] {
-  --accent: #8b6ad6;
-  --accent-strong: #6d4fb8;
-  --accent-soft: #e4d4ff;
+html[lang="fa"][data-audience="mature"] body,
+html[lang="fa"][data-audience="mature"] .font-display {
+  font-family: var(--font-vazirmatn), Tahoma, sans-serif;
 }
 
-[data-section="log"] {
-  --accent: #e0678c;
-  --accent-strong: #c24d72;
-  --accent-soft: #ffd0df;
+html[data-audience="mature"] body {
+  line-height: 1.75;
 }
 
-[data-section="history"] {
-  --accent: #b06ad4;
-  --accent-strong: #8d4fb3;
-  --accent-soft: #edd9ff;
+html[data-palette="blossom"] body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(217, 200, 239, 0.55), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(248, 220, 230, 0.7), transparent 26%),
+    radial-gradient(circle at 80% 88%, rgba(191, 227, 214, 0.4), transparent 24%),
+    var(--background);
 }
 
-[data-section="stats"] {
-  --accent: #3fa98a;
-  --accent-strong: #2d8a70;
-  --accent-soft: #c9eedf;
+html[data-palette="candy"] body {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 176, 214, 0.55), transparent 30%),
+    radial-gradient(circle at 90% 8%, rgba(186, 230, 255, 0.5), transparent 26%),
+    radial-gradient(circle at 80% 90%, rgba(255, 224, 138, 0.4), transparent 24%),
+    var(--background);
 }
 
-[data-section="prediction"] {
-  --accent: #e0914a;
-  --accent-strong: #c47632;
-  --accent-soft: #ffdcb8;
+html[data-palette="sunshine"] body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 210, 140, 0.55), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(255, 196, 168, 0.5), transparent 26%),
+    radial-gradient(circle at 80% 88%, rgba(200, 230, 176, 0.4), transparent 24%),
+    var(--background);
 }
 
-[data-section="reminders"] {
-  --accent: #ef7d5a;
-  --accent-strong: #d46342;
-  --accent-soft: #ffd3b5;
-}
-
-[data-section="profile"] {
-  --accent: #e06a96;
-  --accent-strong: #c2507c;
-  --accent-soft: #ffd0e0;
-}
-
-[data-section="settings"] {
-  --accent: #7d6ad4;
-  --accent-strong: #6352b8;
-  --accent-soft: #ddd4ff;
+html[data-palette="garden"] body,
+html[data-palette="linen"] body,
+html[data-palette="ocean"] body,
+html[data-palette="dusk"] body {
+  background: var(--background);
 }
 
 * {

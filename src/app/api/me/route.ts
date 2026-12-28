@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { findUserById, updateUserProfile } from "@/lib/db/users";
-import { isCalendarSystem, isLocale } from "@/types/domain";
+import { isCalendarSystem, isLocale, isPaletteId } from "@/types/domain";
 
 export async function GET() {
   const session = await auth();
@@ -28,6 +28,7 @@ export async function PATCH(request: Request) {
     name?: string;
     locale?: "fa" | "en";
     calendar?: "jalali" | "gregorian";
+    theme?: import("@/types/domain").PaletteId;
     cycleLength?: number;
     periodLength?: number;
   } = {};
@@ -40,6 +41,9 @@ export async function PATCH(request: Request) {
   }
   if (typeof body.calendar === "string" && isCalendarSystem(body.calendar)) {
     patch.calendar = body.calendar;
+  }
+  if (typeof body.theme === "string" && isPaletteId(body.theme)) {
+    patch.theme = body.theme;
   }
   if (typeof body.cycleLength === "number") {
     patch.cycleLength = Math.min(45, Math.max(21, Math.round(body.cycleLength)));

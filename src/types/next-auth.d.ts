@@ -1,10 +1,11 @@
 import { type DefaultSession } from "next-auth";
-import type { CalendarSystem, Locale } from "@/types/domain";
+import type { CalendarSystem, Locale, PaletteId } from "@/types/domain";
 
 declare module "next-auth" {
   interface User {
     locale?: Locale;
     calendar?: CalendarSystem;
+    theme?: PaletteId;
   }
 
   interface Session {
@@ -12,6 +13,7 @@ declare module "next-auth" {
       id: string;
       locale: Locale;
       calendar: CalendarSystem;
+      theme: PaletteId;
     };
   }
 }
@@ -21,5 +23,6 @@ declare module "next-auth/jwt" {
     id?: string;
     locale?: Locale;
     calendar?: CalendarSystem;
+    theme?: PaletteId;
   }
 }

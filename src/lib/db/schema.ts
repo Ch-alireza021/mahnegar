@@ -9,7 +9,7 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core";
-import type { CalendarSystem, FlowLevel, Locale, Mood, PeriodStatus, ReminderType, Symptom } from "@/types/domain";
+import type { CalendarSystem, FlowLevel, Locale, Mood, PaletteId, PeriodStatus, ReminderType, Symptom } from "@/types/domain";
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -18,6 +18,7 @@ export const users = pgTable("users", {
   name: text("name").notNull(),
   locale: text("locale").$type<Locale>().notNull().default("fa"),
   calendar: text("calendar").$type<CalendarSystem>().notNull().default("jalali"),
+  theme: text("theme").$type<PaletteId>().notNull().default("blossom"),
   cycleLength: integer("cycle_length").notNull().default(28),
   periodLength: integer("period_length").notNull().default(5),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),

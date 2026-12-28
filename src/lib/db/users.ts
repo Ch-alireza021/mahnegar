@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { reminders, users } from "@/lib/db/schema";
 import { hashPassword } from "@/lib/auth/password";
-import type { CalendarSystem, Locale, UserProfile } from "@/types/domain";
+import { isPaletteId, type CalendarSystem, type Locale, type PaletteId, type UserProfile } from "@/types/domain";
 
 function toProfile(row: typeof users.$inferSelect): UserProfile {
   return {
@@ -11,6 +11,7 @@ function toProfile(row: typeof users.$inferSelect): UserProfile {
     name: row.name,
     locale: row.locale,
     calendar: row.calendar,
+    theme: isPaletteId(row.theme) ? row.theme : "blossom",
     cycleLength: row.cycleLength,
     periodLength: row.periodLength,
   };
@@ -58,7 +59,7 @@ export async function createUser(input: {
 
 export async function updateUserProfile(
   id: string,
-  input: Partial<Pick<UserProfile, "name" | "locale" | "calendar" | "cycleLength" | "periodLength">>,
+  input: Partial<Pick<UserProfile, "name" | "locale" | "calendar" | "theme" | "cycleLength" | "periodLength">>,
 ) {
   const db = await getDb();
   const [user] = await db.update(users).set(input).where(eq(users.id, id)).returning();

@@ -210,6 +210,10 @@
     "calendarHint": "Calendar type can be chosen independently of language.",
     "jalali": "Jalali",
     "gregorian": "Gregorian",
+    "theme": "Appearance theme",
+    "themeHint": "The current look stays available. Extra palettes are grouped by age feel.",
+    "themeYoung": "Young and cheerful",
+    "themeMature": "Calm looks for older ages",
     "save": "Save settings",
     "saved": "Settings saved.",
     "logout": "Log out"
@@ -249,6 +253,26 @@
     "back": "Back",
     "days": "days",
     "optional": "Optional"
+  },
+  "palettes": {
+    "blossom": "Blossom",
+    "candy": "Candy",
+    "sunshine": "Sunshine",
+    "garden": "Garden",
+    "linen": "Warm linen",
+    "ocean": "Quiet ocean",
+    "dusk": "Soft dusk"
+  },
+  "themeMature": {
+    "dashboard": "Take care of yourself calmly today.",
+    "calendar": "Read your calendar with clarity and ease.",
+    "log": "Record today's details in a clear, simple way.",
+    "history": "Review your cycle history in order.",
+    "stats": "Follow reports in calm colors.",
+    "prediction": "See the coming days with clarity.",
+    "reminders": "Set reminders for the right time.",
+    "profile": "Keep your account details here.",
+    "settings": "Choose language, calendar, and theme."
   },
   "theme": {
     "dashboard": "A bright little day for taking care of you ✨",

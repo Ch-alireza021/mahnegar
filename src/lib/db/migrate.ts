@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
   name text NOT NULL,
   locale text NOT NULL DEFAULT 'fa',
   calendar text NOT NULL DEFAULT 'jalali',
+  theme text NOT NULL DEFAULT 'blossom',
   cycle_length integer NOT NULL DEFAULT 28,
   period_length integer NOT NULL DEFAULT 5,
   created_at timestamptz NOT NULL DEFAULT now()
@@ -34,4 +35,6 @@ CREATE TABLE IF NOT EXISTS reminders (
   enabled boolean NOT NULL DEFAULT true,
   UNIQUE (user_id, type)
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS theme text NOT NULL DEFAULT 'blossom';
 `;

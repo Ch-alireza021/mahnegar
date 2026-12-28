@@ -4,6 +4,15 @@ export type Locale = (typeof LOCALES)[number];
 export const CALENDARS = ["jalali", "gregorian"] as const;
 export type CalendarSystem = (typeof CALENDARS)[number];
 
+import type { PaletteId } from "@/lib/theme/palettes";
+
+export {
+  PALETTE_IDS,
+  DEFAULT_PALETTE,
+  isPaletteId,
+  type PaletteId,
+} from "@/lib/theme/palettes";
+
 export const PERIOD_STATUSES = [
   "started",
   "ongoing",
@@ -71,6 +80,7 @@ export type UserProfile = {
   name: string;
   locale: Locale;
   calendar: CalendarSystem;
+  theme: PaletteId;
   cycleLength: number;
   periodLength: number;
 };
