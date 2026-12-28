@@ -27,11 +27,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-30 border-b border-line/80 bg-background/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/dashboard" className="flex items-center gap-3">
-            <img src="/logo.svg" alt="" className="h-10 w-10 rounded-2xl" />
-            <span>
-              <span className="block font-semibold">{t("brand.name")}</span>
-              <span className="hidden text-xs text-muted md:block">{t("brand.tagline")}</span>
+          <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
+            <img src="/logo.svg" alt="" className="h-10 w-10 shrink-0 rounded-2xl" />
+            <span className="min-w-0">
+              <span className="block truncate font-semibold">{t("brand.name")}</span>
+              <span className="hidden truncate text-xs text-muted md:block">{t("brand.tagline")}</span>
             </span>
           </Link>
           <div className="flex items-center gap-2">
@@ -66,18 +66,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
         </aside>
-        <main className="min-w-0 flex-1 pb-24 md:pb-6">{children}</main>
+        <main className="min-w-0 flex-1 pb-36 md:pb-6">{children}</main>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-2 py-2 md:hidden">
-        <div className="grid grid-cols-5 gap-1 text-center text-[11px]">
-          {NAV_ITEMS.slice(0, 5).map((item) => {
+      <nav className="fixed inset-x-0 bottom-0 z-30 overflow-x-auto border-t border-line bg-surface/95 px-2 py-2 md:hidden">
+        <div className="flex min-w-max gap-1 text-center text-[11px]">
+          {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-2xl px-1 py-2 ${active ? "bg-accent-soft text-accent-strong" : "text-muted"}`}
+                className={`rounded-2xl px-3 py-2 ${active ? "bg-accent-soft text-accent-strong" : "text-muted"}`}
               >
                 {t(`nav.${item.key}`)}
               </Link>

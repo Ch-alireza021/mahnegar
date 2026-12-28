@@ -74,11 +74,17 @@ export const jalaliFormatter: CalendarFormatter = {
       date.getUTCDate(),
     );
     const day = locale === "fa" ? jalali.day.toLocaleString("fa-IR") : String(jalali.day);
-    const year = locale === "fa" ? jalali.year.toLocaleString("fa-IR") : String(jalali.year);
+    const year =
+      locale === "fa"
+        ? jalali.year.toLocaleString("fa-IR", { useGrouping: false })
+        : String(jalali.year);
     return `${day} ${cursor.month} ${year}`;
   },
   formatMonthYear(cursor, locale, monthNames) {
-    const year = locale === "fa" ? cursor.year.toLocaleString("fa-IR") : String(cursor.year);
+    const year =
+      locale === "fa"
+        ? cursor.year.toLocaleString("fa-IR", { useGrouping: false })
+        : String(cursor.year);
     return `${monthNames[cursor.month - 1]} ${year}`;
   },
 };

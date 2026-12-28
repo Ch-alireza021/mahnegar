@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
             <button
               type="button"
               onClick={() => void setLocale(option)}
-              className={`rounded-full px-3 py-1 text-sm font-semibold transition ${
+              className={`rounded-full px-2 py-1 text-sm font-semibold transition sm:px-3 ${
                 active
                   ? "bg-accent text-white"
                   : "text-muted hover:text-foreground"

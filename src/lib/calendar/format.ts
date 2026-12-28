@@ -20,6 +20,9 @@ export function formatIsoDate(
     date.getUTCDate(),
   );
   const day = locale === "fa" ? jalali.day.toLocaleString("fa-IR") : String(jalali.day);
-  const year = locale === "fa" ? jalali.year.toLocaleString("fa-IR") : String(jalali.year);
+  const year =
+    locale === "fa"
+      ? jalali.year.toLocaleString("fa-IR", { useGrouping: false })
+      : String(jalali.year);
   return `${day} ${monthNames.jalali[jalali.month - 1]} ${year}`;
 }

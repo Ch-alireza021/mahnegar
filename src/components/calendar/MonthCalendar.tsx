@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCalendarController } from "@/components/providers/CalendarProvider";
 import { useLocaleController } from "@/components/providers/LocaleProvider";
@@ -22,6 +22,10 @@ export function MonthCalendar({ logs, insights, selected, onSelect }: Props) {
   const { calendar } = useCalendarController();
   const formatter = getCalendarFormatter(calendar);
   const [cursor, setCursor] = useState(() => formatter.toMonthCursor(todayIso()));
+
+  useEffect(() => {
+    setCursor(formatter.toMonthCursor(selected || todayIso()));
+  }, [calendar, formatter, selected]);
   const weekdays = t("weekdays.short", { returnObjects: true }) as string[];
   const monthNames = t(`months.${calendar}`, { returnObjects: true }) as string[];
   const logMap = useMemo(() => new Map(logs.map((log) => [log.date, log])), [logs]);
