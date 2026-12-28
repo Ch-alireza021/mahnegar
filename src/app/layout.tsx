@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Vazirmatn } from "next/font/google";
+import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -15,18 +16,55 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "ماه‌نگار",
-  description: "همراه هوشمند سلامت و چرخه قاعدگی شما",
+  metadataBase: new URL("https://mahnegar.vercel.app"),
+  title: {
+    default: "ماه‌نگار | همراه هوشمند سلامت و چرخه قاعدگی",
+    template: "%s | ماه‌نگار",
+  },
+  description:
+    "ماه‌نگار وب‌اپ دوزبانه برای پیگیری چرخه قاعدگی، ثبت روزانه، تقویم شمسی و میلادی، پیش‌بینی و گزارش سلامت است.",
+  applicationName: "MahNegar",
+  keywords: [
+    "ماه‌نگار",
+    "MahNegar",
+    "چرخه قاعدگی",
+    "period tracker",
+    "تقویم شمسی",
+  ],
+  authors: [{ name: "MahNegar" }],
+  openGraph: {
+    type: "website",
+    locale: "fa_IR",
+    alternateLocale: ["en_US"],
+    title: "ماه‌نگار",
+    description: "همراه هوشمند سلامت و چرخه قاعدگی شما",
+    siteName: "MahNegar",
+  },
+  twitter: {
+    card: "summary",
+    title: "ماه‌نگار",
+    description: "همراه هوشمند سلامت و چرخه قاعدگی شما",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="fa"
       dir="rtl"
       className={`${vazirmatn.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   );
 }

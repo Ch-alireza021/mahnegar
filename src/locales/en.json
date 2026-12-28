@@ -1,0 +1,242 @@
+{
+  "brand": {
+    "name": "MahNegar",
+    "tagline": "Your Smart Menstrual Cycle & Wellness Companion"
+  },
+  "language": {
+    "label": "Language",
+    "fa": "FA",
+    "en": "EN",
+    "switchToFa": "Switch to Persian",
+    "switchToEn": "Switch to English"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "calendar": "Period Calendar",
+    "log": "Daily Log",
+    "history": "Period History",
+    "stats": "Statistics & Reports",
+    "prediction": "Cycle Prediction",
+    "reminders": "Reminders",
+    "profile": "User Profile",
+    "settings": "Settings",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "home": "Home"
+  },
+  "landing": {
+    "heroTitle": "Follow your cycle with calm clarity",
+    "heroBody": "MahNegar brings daily logging, Jalali and Gregorian calendars, cycle prediction, and readable reports into one bilingual space.",
+    "ctaPrimary": "Start for free",
+    "ctaSecondary": "Log in",
+    "featureCalendarTitle": "Smart calendar",
+    "featureCalendarBody": "Persian uses the Jalali calendar and English uses the Gregorian calendar.",
+    "featureLogTitle": "Daily log",
+    "featureLogBody": "Record period status, flow, symptoms, and mood in a few taps.",
+    "featureInsightTitle": "Prediction and stats",
+    "featureInsightBody": "See average cycle length and upcoming days based on your history.",
+    "disclaimer": "MahNegar is a wellness awareness tool and is not a substitute for medical advice."
+  },
+  "auth": {
+    "loginTitle": "Log in to MahNegar",
+    "registerTitle": "Create your MahNegar account",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "loginAction": "Log in",
+    "registerAction": "Sign up",
+    "noAccount": "Need an account?",
+    "hasAccount": "Already registered?",
+    "loginSuccess": "You are logged in.",
+    "registerSuccess": "Your account has been created.",
+    "logoutSuccess": "You are logged out."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hello {{name}}",
+    "today": "Today",
+    "cycleDay": "Cycle day {{day}}",
+    "noCycle": "Log the first day of your period to start predictions.",
+    "nextPeriod": "Next period",
+    "daysLeft": "{{count}} days left",
+    "todayLog": "Today's log",
+    "logged": "Logged",
+    "notLogged": "Not logged yet",
+    "openLog": "Log today's details",
+    "openCalendar": "Open calendar",
+    "phase": "Current phase",
+    "disclaimer": "Predictions are estimates and are not a medical diagnosis."
+  },
+  "calendar": {
+    "title": "Period Calendar",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "legendPeriod": "Period",
+    "legendPredicted": "Predicted period",
+    "legendFertile": "Fertile window",
+    "legendOvulation": "Ovulation",
+    "legendLogged": "Daily log",
+    "selectedDay": "Selected day",
+    "openLog": "Log this day"
+  },
+  "log": {
+    "title": "Daily Log",
+    "date": "Date",
+    "periodStatus": "Period status",
+    "flow": "Flow intensity",
+    "symptoms": "Symptoms",
+    "mood": "Mood",
+    "notes": "Notes",
+    "notesPlaceholder": "Add a note if you want",
+    "save": "Save log",
+    "saved": "Daily log saved.",
+    "deleted": "This day's log was deleted.",
+    "delete": "Delete log",
+    "confirmDelete": "Delete this day's log?"
+  },
+  "periodStatus": {
+    "started": "Period Started",
+    "ongoing": "Period Ongoing",
+    "ended": "Period Ended",
+    "none": "No Period"
+  },
+  "flow": {
+    "very_light": "Very Light",
+    "light": "Light",
+    "medium": "Medium",
+    "heavy": "Heavy",
+    "very_heavy": "Very Heavy"
+  },
+  "symptoms": {
+    "abdominal_pain": "Abdominal Pain",
+    "back_pain": "Back Pain",
+    "headache": "Headache",
+    "bloating": "Bloating",
+    "nausea": "Nausea",
+    "fatigue": "Fatigue",
+    "breast_tenderness": "Breast Tenderness",
+    "mood_changes": "Mood Changes"
+  },
+  "mood": {
+    "happy": "Happy",
+    "calm": "Calm",
+    "normal": "Normal",
+    "sad": "Sad",
+    "anxious": "Anxious",
+    "irritable": "Irritable"
+  },
+  "history": {
+    "title": "Period History",
+    "empty": "No cycles have been logged yet.",
+    "cycle": "Cycle {{index}}",
+    "start": "Start",
+    "end": "End",
+    "length": "Period length",
+    "cycleLength": "Cycle length",
+    "days": "{{count}} days",
+    "ongoing": "Ongoing"
+  },
+  "stats": {
+    "title": "Statistics & Reports",
+    "avgCycle": "Average cycle length",
+    "avgPeriod": "Average period length",
+    "loggedDays": "Logged days",
+    "topSymptoms": "Most common symptoms",
+    "moodTrend": "Mood trend",
+    "flowTrend": "Flow intensity",
+    "empty": "Log a few days to see reports.",
+    "count": "Count"
+  },
+  "prediction": {
+    "title": "Cycle Prediction",
+    "nextPeriod": "Next period start",
+    "ovulation": "Estimated ovulation",
+    "fertileWindow": "Fertile window",
+    "cycleLength": "Cycle length used",
+    "periodLength": "Period length used",
+    "basedOnHistory": "Based on logged history",
+    "basedOnProfile": "Based on profile settings",
+    "empty": "Log a period start to enable prediction.",
+    "disclaimer": "This prediction is an estimate and is not enough for contraception or medical decisions."
+  },
+  "reminders": {
+    "title": "Reminders",
+    "periodStart": "Period start reminder",
+    "dailyLog": "Daily log reminder",
+    "time": "Time",
+    "enabled": "Enabled",
+    "save": "Save reminders",
+    "saved": "Reminders saved.",
+    "permission": "Allow browser notifications",
+    "permissionGranted": "Browser notifications are enabled.",
+    "permissionDenied": "Browser notifications were denied. In-app reminders still work.",
+    "duePeriod": "Your estimated period start is approaching.",
+    "dueLog": "Remember to log today's details.",
+    "inAppTitle": "MahNegar reminder"
+  },
+  "profile": {
+    "title": "User Profile",
+    "name": "Name",
+    "email": "Email",
+    "cycleLength": "Typical cycle length",
+    "periodLength": "Typical period length",
+    "save": "Save profile",
+    "saved": "Profile saved."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "calendar": "Calendar type",
+    "calendarHint": "Calendar type can be chosen independently of language.",
+    "jalali": "Jalali",
+    "gregorian": "Gregorian",
+    "save": "Save settings",
+    "saved": "Settings saved.",
+    "logout": "Log out"
+  },
+  "phase": {
+    "menstrual": "Menstrual",
+    "follicular": "Follicular",
+    "ovulation": "Ovulation",
+    "luteal": "Luteal",
+    "unknown": "Unknown"
+  },
+  "weekdays": {
+    "short": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+    "long": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+  },
+  "months": {
+    "jalali": ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"],
+    "gregorian": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email.",
+    "passwordShort": "Password must be at least 8 characters.",
+    "passwordMismatch": "Password and confirmation do not match.",
+    "invalidCredentials": "Email or password is incorrect.",
+    "emailTaken": "This email is already registered.",
+    "unauthorized": "Please log in to continue.",
+    "invalidDate": "The date is invalid.",
+    "flowRequired": "Choose a flow intensity for period days.",
+    "network": "Could not connect. Check your connection."
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "days": "days",
+    "optional": "Optional"
+  },
+  "meta": {
+    "title": "MahNegar | Smart Menstrual Cycle & Wellness Companion",
+    "description": "MahNegar is a bilingual web app for cycle tracking, daily logs, Jalali and Gregorian calendars, prediction, and wellness reports.",
+    "ogTitle": "MahNegar",
+    "ogDescription": "Your Smart Menstrual Cycle & Wellness Companion"
+  }
+}
