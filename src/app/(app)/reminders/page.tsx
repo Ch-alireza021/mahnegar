@@ -54,7 +54,7 @@ export default function RemindersPage() {
   return (
     <div className="space-y-6">
       <PageHeader titleKey="reminders.title" />
-      <form onSubmit={(event) => void onSubmit(event)} className="max-w-lg space-y-4 rounded-[2rem] border border-line bg-surface p-6">
+      <form onSubmit={(event) => void onSubmit(event)} className="soft-card max-w-lg space-y-4 rounded-[2rem] p-6">
         {items.map((item) => (
           <div key={item.type} className="rounded-2xl border border-line p-4">
             <p className="font-medium">
@@ -84,7 +84,7 @@ export default function RemindersPage() {
         </button>
         {permission ? <p className="text-sm text-muted">{permission}</p> : null}
         {message ? <p className="text-sm text-fertile">{message}</p> : null}
-        <button type="submit" className="block h-12 rounded-full bg-accent px-6 text-white">
+        <button type="submit" className="btn-primary">
           {t("reminders.save")}
         </button>
       </form>

@@ -40,7 +40,7 @@ export function StatsCharts({ symptoms, moods, flow }: Props) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-[2rem] border border-line bg-surface p-4">
+      <section className="soft-card rounded-[2rem] p-4">
         <h2 className="mb-4 font-semibold">{t("stats.topSymptoms")}</h2>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
@@ -54,7 +54,7 @@ export function StatsCharts({ symptoms, moods, flow }: Props) {
           </ResponsiveContainer>
         </div>
       </section>
-      <section className="rounded-[2rem] border border-line bg-surface p-4">
+      <section className="soft-card rounded-[2rem] p-4">
         <h2 className="mb-4 font-semibold">{t("stats.moodTrend")}</h2>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
@@ -68,7 +68,7 @@ export function StatsCharts({ symptoms, moods, flow }: Props) {
           </ResponsiveContainer>
         </div>
       </section>
-      <section className="rounded-[2rem] border border-line bg-surface p-4">
+      <section className="soft-card rounded-[2rem] p-4">
         <h2 className="mb-4 font-semibold">{t("stats.flowTrend")}</h2>
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">

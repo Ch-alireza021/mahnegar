@@ -38,7 +38,7 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <PageHeader titleKey="profile.title" />
-      <form onSubmit={(event) => void onSubmit(event)} className="max-w-lg space-y-4 rounded-[2rem] border border-line bg-surface p-6">
+      <form onSubmit={(event) => void onSubmit(event)} className="soft-card max-w-lg space-y-4 rounded-[2rem] p-6">
         <label className="block">
           <span className="mb-1 block text-sm">{t("profile.name")}</span>
           <input value={name} onChange={(event) => setName(event.target.value)} className="h-12 w-full rounded-2xl border border-line bg-background px-4" />
@@ -56,7 +56,7 @@ export default function ProfilePage() {
           <input type="number" min={2} max={10} value={periodLength} onChange={(event) => setPeriodLength(Number(event.target.value))} className="h-12 w-full rounded-2xl border border-line bg-background px-4" />
         </label>
         {message ? <p className="text-sm text-fertile">{message}</p> : null}
-        <button type="submit" className="h-12 rounded-full bg-accent px-6 text-white">
+        <button type="submit" className="btn-primary">
           {t("profile.save")}
         </button>
       </form>

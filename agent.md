@@ -61,6 +61,10 @@ Source files: `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts`, `
 
 Stored dates are ISO Gregorian `YYYY-MM-DD`. Display uses Jalali for Persian by default and Gregorian for English by default. Settings can override the calendar independently. Changing language must not rewrite stored logs.
 
+## Visual template
+
+The interface follows a soft wellness look: cream background, blush and lavender cards, rounded tiles, and a calm landing page. Brand names stay MahNegar / ماه‌نگار.
+
 ## Medical boundary
 
 MahNegar is a wellness awareness tool. Copy in both languages states that predictions are estimates and not medical advice.

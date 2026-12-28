@@ -12,7 +12,7 @@ export function LanguageSwitcher() {
 
   return (
     <div
-      className="inline-flex items-center rounded-full border border-line bg-surface p-1 shadow-sm"
+      className="inline-flex items-center rounded-full border border-line bg-surface/90 p-1 shadow-[var(--shadow-soft)]"
       role="group"
       aria-label={t("language.label")}
     >
