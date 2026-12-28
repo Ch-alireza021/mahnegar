@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
+import { ReminderWatcher } from "@/components/reminders/ReminderWatcher";
 
 const NAV_ITEMS = [
   { href: "/dashboard", key: "dashboard" },
@@ -84,6 +85,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </div>
       </nav>
+      <ReminderWatcher />
     </div>
   );
 }
