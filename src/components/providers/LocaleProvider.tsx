@@ -16,7 +16,7 @@ import {
   persistLocale,
   readStoredLocale,
 } from "@/i18n/settings";
-import { isLocale, type Locale } from "@/types/domain";
+import { defaultCalendarForLocale, isLocale, type Locale } from "@/types/domain";
 
 type LocaleContextValue = {
   locale: Locale;
@@ -34,6 +34,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     persistLocale(next);
     applyDocumentLocale(next);
     await i18n.changeLanguage(next);
+    document.title = i18n.t("meta.title");
   }, []);
 
   useEffect(() => {
@@ -50,13 +51,20 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback(
     async (next: Locale) => {
       await applyLocale(next);
+      const manualCalendar = window.localStorage.getItem("mahnegar.calendar.manual") === "1";
+      const nextCalendar = manualCalendar
+        ? undefined
+        : defaultCalendarForLocale(next);
+      if (nextCalendar) {
+        window.localStorage.setItem("mahnegar.calendar", nextCalendar);
+      }
       if (status === "authenticated") {
         await fetch("/api/me", {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ locale: next }),
+          body: JSON.stringify({ locale: next, calendar: nextCalendar }),
         });
-        await update({ locale: next });
+        await update({ locale: next, calendar: nextCalendar });
       }
     },
     [applyLocale, status, update],

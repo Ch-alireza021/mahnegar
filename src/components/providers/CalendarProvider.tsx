@@ -44,23 +44,21 @@ export function CalendarProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const stored = readStoredCalendar();
-    const manual = window.localStorage.getItem(MANUAL_KEY) === "1";
-    applyCalendar(stored ?? defaultCalendarForLocale(locale), manual);
-  }, [applyCalendar, locale]);
+    const sessionManual =
+      status === "authenticated" &&
+      session?.user.calendar &&
+      session.user.locale &&
+      session.user.calendar !== defaultCalendarForLocale(session.user.locale);
+    const manual = window.localStorage.getItem(MANUAL_KEY) === "1" || Boolean(sessionManual);
 
-  useEffect(() => {
-    if (status === "authenticated" && session?.user.calendar && isCalendarSystem(session.user.calendar)) {
-      applyCalendar(session.user.calendar, true);
+    if (manual) {
+      const stored = readStoredCalendar() ?? session?.user.calendar ?? defaultCalendarForLocale(locale);
+      applyCalendar(stored, true);
+      return;
     }
-  }, [applyCalendar, session?.user.calendar, status]);
 
-  useEffect(() => {
-    const manual = window.localStorage.getItem(MANUAL_KEY) === "1";
-    if (!manual) {
-      applyCalendar(defaultCalendarForLocale(locale), false);
-    }
-  }, [applyCalendar, locale]);
+    applyCalendar(defaultCalendarForLocale(locale), false);
+  }, [applyCalendar, locale, session?.user.calendar, session?.user.locale, status]);
 
   const setCalendar = useCallback(
     async (next: CalendarSystem, manual = true) => {
