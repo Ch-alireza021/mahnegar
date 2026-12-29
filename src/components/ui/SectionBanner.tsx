@@ -14,12 +14,14 @@ export function SectionBanner({ section }: { section: SectionKey }) {
   return (
     <div className="rounded-[2rem] p-5 shadow-[var(--shadow-soft)]" style={{ background: theme.wash }}>
       <div className="flex items-start gap-3">
-        <span
-          className="inline-flex h-14 w-14 items-center justify-center rounded-full text-3xl"
-          style={{ background: theme.chip }}
-        >
-          {theme.emoji}
-        </span>
+        {mature ? null : (
+          <span
+            className="inline-flex h-14 w-14 items-center justify-center rounded-full text-3xl"
+            style={{ background: theme.chip }}
+          >
+            {theme.emoji}
+          </span>
+        )}
         <div>
           <h1 className="font-display text-3xl font-bold">{t(`${section}.title`)}</h1>
           <p className="mt-1 text-sm leading-6 text-muted">

@@ -8,12 +8,7 @@ import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useThemeController } from "@/components/providers/ThemeProvider";
 import { ReminderWatcher } from "@/components/reminders/ReminderWatcher";
 import { PALETTES } from "@/lib/theme/palettes";
-import {
-  MATURE_NAV_EMOJI,
-  NAV_EMOJI,
-  getSectionTheme,
-  sectionFromPath,
-} from "@/lib/theme/sections";
+import { NAV_EMOJI, getSectionTheme, sectionFromPath } from "@/lib/theme/sections";
 
 const NAV_ITEMS = [
   { href: "/dashboard", key: "dashboard" },
@@ -34,7 +29,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const section = sectionFromPath(pathname);
   const theme = getSectionTheme(palette, section);
   const mature = PALETTES[palette].audience === "mature";
-  const navEmoji = mature ? MATURE_NAV_EMOJI : NAV_EMOJI;
 
   return (
     <div
@@ -82,7 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     active ? "bg-accent-soft font-medium text-accent-strong" : "text-muted"
                   }`}
                 >
-                  <span aria-hidden="true">{navEmoji[item.key]}</span>
+                  {mature ? null : <span aria-hidden="true">{NAV_EMOJI[item.key]}</span>}
                   {t(`nav.${item.key}`)}
                 </Link>
               );
@@ -104,9 +98,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   active ? "bg-accent-soft text-accent-strong" : "text-muted"
                 }`}
               >
-                <span className="text-base" aria-hidden="true">
-                  {navEmoji[item.key]}
-                </span>
+                {mature ? null : (
+                  <span className="text-base" aria-hidden="true">
+                    {NAV_EMOJI[item.key]}
+                  </span>
+                )}
                 {t(`nav.${item.key}`)}
               </Link>
             );

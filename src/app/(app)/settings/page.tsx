@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { useCalendarController } from "@/components/providers/CalendarProvider";
 import { useLocaleController } from "@/components/providers/LocaleProvider";
 import { useThemeController } from "@/components/providers/ThemeProvider";
+import { useMaturePalette } from "@/hooks/useMaturePalette";
 import { PALETTES, palettesForAudience, type PaletteId } from "@/lib/theme/palettes";
 import type { CalendarSystem, Locale } from "@/types/domain";
 
@@ -16,6 +17,7 @@ export default function SettingsPage() {
   const { locale, setLocale } = useLocaleController();
   const { calendar, setCalendar } = useCalendarController();
   const { palette, setPalette } = useThemeController();
+  const mature = useMaturePalette();
   const [message, setMessage] = useState<string | null>(null);
 
   return (
@@ -26,13 +28,13 @@ export default function SettingsPage() {
           <p className="mb-2 text-sm font-semibold">{t("settings.language")}</p>
           <div className="grid grid-cols-2 gap-3">
             <ChoiceCard
-              icon="🇮🇷"
+              icon={mature ? undefined : "🇮🇷"}
               label={t("language.fa")}
               selected={locale === "fa"}
               onClick={() => void setLocale("fa" as Locale)}
             />
             <ChoiceCard
-              icon="🇬🇧"
+              icon={mature ? undefined : "🇬🇧"}
               label={t("language.en")}
               selected={locale === "en"}
               onClick={() => void setLocale("en" as Locale)}
@@ -43,13 +45,13 @@ export default function SettingsPage() {
           <p className="mb-2 text-sm font-semibold">{t("settings.calendar")}</p>
           <div className="grid grid-cols-2 gap-3">
             <ChoiceCard
-              icon="🌙"
+              icon={mature ? undefined : "🌙"}
               label={t("settings.jalali")}
               selected={calendar === "jalali"}
               onClick={() => void setCalendar("jalali" as CalendarSystem, true)}
             />
             <ChoiceCard
-              icon="📅"
+              icon={mature ? undefined : "📅"}
               label={t("settings.gregorian")}
               selected={calendar === "gregorian"}
               onClick={() => void setCalendar("gregorian" as CalendarSystem, true)}
@@ -77,7 +79,6 @@ export default function SettingsPage() {
             {palettesForAudience("mature").map((id) => (
               <ChoiceCard
                 key={id}
-                icon={PALETTES[id].emoji}
                 label={t(`palettes.${id}`)}
                 selected={palette === id}
                 onClick={() => void setPalette(id as PaletteId)}

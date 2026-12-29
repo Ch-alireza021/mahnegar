@@ -67,7 +67,7 @@ The interface follows a soft wellness look: cream background, blush and lavender
 
 Each signed-in section has its own cheerful pastel theme, banner emoji, and accent color. Daily log option cards use feeling icons, including a hot water bottle for abdominal pain. Persian UI uses the rounded Baloo Bhaijaan 2 font.
 
-Users can keep the default Blossom look or switch palettes in Settings. Young palettes: Blossom, Candy, Sunshine. Mature palettes: Garden, Linen, Quiet ocean, Soft dusk. Mature palettes use higher contrast, larger type, and Vazirmatn for Persian. Theme is stored in `localStorage` key `mahnegar.theme` and on `users.theme`.
+Users can keep the default Blossom look or switch palettes in Settings. Young palettes: Blossom, Candy, Sunshine. Calm and readable palettes: Garden, Linen, Quiet ocean, Soft dusk. Those palettes use higher contrast, larger type, Vazirmatn for Persian, and no decorative emojis. Theme is stored in `localStorage` key `mahnegar.theme` and on `users.theme`.
 
 ## Medical boundary
 

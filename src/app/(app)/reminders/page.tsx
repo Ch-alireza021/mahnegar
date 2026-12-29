@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { useMaturePalette } from "@/hooks/useMaturePalette";
 import type { Reminder, ReminderType } from "@/types/domain";
 
 const DEFAULTS: Record<ReminderType, string> = {
@@ -12,6 +13,7 @@ const DEFAULTS: Record<ReminderType, string> = {
 
 export default function RemindersPage() {
   const { t } = useTranslation();
+  const mature = useMaturePalette();
   const [items, setItems] = useState<Reminder[]>([]);
   const [message, setMessage] = useState<string | null>(null);
   const [permission, setPermission] = useState<string>("");
@@ -58,9 +60,11 @@ export default function RemindersPage() {
         {items.map((item) => (
           <div key={item.type} className="rounded-2xl border border-line p-4">
             <p className="flex items-center gap-2 font-medium">
-              <span className="text-2xl" aria-hidden="true">
-                {item.type === "period_start" ? "🌸" : "📝"}
-              </span>
+              {mature ? null : (
+                <span className="text-2xl" aria-hidden="true">
+                  {item.type === "period_start" ? "🌸" : "📝"}
+                </span>
+              )}
               {item.type === "period_start" ? t("reminders.periodStart") : t("reminders.dailyLog")}
             </p>
             <label className="mt-3 flex items-center gap-2 text-sm">

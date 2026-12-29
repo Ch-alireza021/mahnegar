@@ -58,14 +58,6 @@ export const NAV_EMOJI = {
   settings: "🎀",
 } as const;
 
-export const MATURE_NAV_EMOJI = {
-  dashboard: "🌿",
-  calendar: "🗓️",
-  log: "📝",
-  history: "📖",
-  stats: "📊",
-  prediction: "🌙",
-  reminders: "🔔",
-  profile: "🍃",
-  settings: "⚙️",
-} as const;
+export function labelWithEmoji(showEmoji: boolean, emoji: string, label: string) {
+  return showEmoji ? `${emoji} ${label}` : label;
+}

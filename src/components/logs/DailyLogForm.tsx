@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChoiceCard } from "@/components/ui/ChoiceCard";
 import { HotWaterBottleIcon } from "@/components/ui/HotWaterBottleIcon";
+import { useMaturePalette } from "@/hooks/useMaturePalette";
 import {
   FLOW_EMOJI,
   MOOD_EMOJI,
@@ -29,6 +30,7 @@ type Props = {
 
 export function DailyLogForm({ date, onSaved }: Props) {
   const { t } = useTranslation();
+  const mature = useMaturePalette();
   const [periodStatus, setPeriodStatus] = useState<PeriodStatus>("none");
   const [flow, setFlow] = useState<FlowLevel | "">("");
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
@@ -95,7 +97,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
           {PERIOD_STATUSES.map((status) => (
             <ChoiceCard
               key={status}
-              icon={PERIOD_EMOJI[status]}
+              icon={mature ? undefined : PERIOD_EMOJI[status]}
               label={t(`periodStatus.${status}`)}
               selected={periodStatus === status}
               onClick={() => setPeriodStatus(status)}
@@ -111,7 +113,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
             {FLOW_LEVELS.map((level) => (
               <ChoiceCard
                 key={level}
-                icon={FLOW_EMOJI[level]}
+                icon={mature ? undefined : FLOW_EMOJI[level]}
                 label={t(`flow.${level}`)}
                 selected={flow === level}
                 onClick={() => setFlow(level)}
@@ -127,7 +129,13 @@ export function DailyLogForm({ date, onSaved }: Props) {
           {SYMPTOMS.map((symptom) => (
             <ChoiceCard
               key={symptom}
-              icon={symptom === "abdominal_pain" ? <HotWaterBottleIcon /> : SYMPTOM_EMOJI[symptom]}
+              icon={
+                mature
+                  ? undefined
+                  : symptom === "abdominal_pain"
+                    ? <HotWaterBottleIcon />
+                    : SYMPTOM_EMOJI[symptom]
+              }
               label={t(`symptoms.${symptom}`)}
               selected={symptoms.includes(symptom)}
               onClick={() =>
@@ -148,7 +156,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
           {MOODS.map((item) => (
             <ChoiceCard
               key={item}
-              icon={MOOD_EMOJI[item]}
+              icon={mature ? undefined : MOOD_EMOJI[item]}
               label={t(`mood.${item}`)}
               selected={mood === item}
               onClick={() => setMood(item)}
@@ -158,7 +166,9 @@ export function DailyLogForm({ date, onSaved }: Props) {
       </fieldset>
 
       <label className="block">
-        <span className="mb-2 block text-lg font-bold">📝 {t("log.notes")}</span>
+        <span className="mb-2 block text-lg font-bold">
+          {mature ? t("log.notes") : `📝 ${t("log.notes")}`}
+        </span>
         <textarea
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
@@ -172,7 +182,7 @@ export function DailyLogForm({ date, onSaved }: Props) {
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <button type="submit" className="btn-primary">
-          💾 {t("log.save")}
+          {mature ? t("log.save") : `💾 ${t("log.save")}`}
         </button>
         <button type="button" onClick={() => void onDelete()} className="h-12 rounded-full border border-line px-6">
           {t("log.delete")}

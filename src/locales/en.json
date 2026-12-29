@@ -211,9 +211,9 @@
     "jalali": "Jalali",
     "gregorian": "Gregorian",
     "theme": "Appearance theme",
-    "themeHint": "The current look stays available. Extra palettes are grouped by age feel.",
+    "themeHint": "The current look stays available. Extra palettes are grouped by feel.",
     "themeYoung": "Young and cheerful",
-    "themeMature": "Calm looks for older ages",
+    "themeMature": "Calm and readable",
     "save": "Save settings",
     "saved": "Settings saved.",
     "logout": "Log out"

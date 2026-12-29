@@ -4,9 +4,12 @@ import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useInsights } from "@/hooks/useInsights";
+import { useMaturePalette } from "@/hooks/useMaturePalette";
+import { labelWithEmoji } from "@/lib/theme/sections";
 
 export default function ProfilePage() {
   const { t } = useTranslation();
+  const mature = useMaturePalette();
   const { data, loading, reload } = useInsights();
   const [name, setName] = useState("");
   const [cycleLength, setCycleLength] = useState(28);
@@ -40,7 +43,7 @@ export default function ProfilePage() {
       <PageHeader titleKey="profile.title" />
       <form onSubmit={(event) => void onSubmit(event)} className="soft-card max-w-lg space-y-4 rounded-[2rem] p-6">
         <label className="block">
-          <span className="mb-1 block text-sm">🌸 {t("profile.name")}</span>
+          <span className="mb-1 block text-sm">{labelWithEmoji(!mature, "🌸", t("profile.name"))}</span>
           <input value={name} onChange={(event) => setName(event.target.value)} className="h-12 w-full rounded-2xl border border-line bg-background px-4" />
         </label>
         <label className="block">

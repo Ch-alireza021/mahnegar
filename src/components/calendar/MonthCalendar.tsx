@@ -9,6 +9,9 @@ import { todayIso } from "@/lib/calendar/iso";
 import type { CycleInsights } from "@/lib/cycle/insights";
 import type { DailyLog } from "@/types/domain";
 
+const legendKeys = ["legendPeriod", "legendPredicted", "legendFertile", "legendOvulation", "legendLogged"] as const;
+type LegendKey = (typeof legendKeys)[number];
+
 type Props = {
   logs: DailyLog[];
   insights: CycleInsights;
@@ -21,6 +24,7 @@ export function MonthCalendar({ logs, insights, selected, onSelect }: Props) {
   const { locale } = useLocaleController();
   const { calendar } = useCalendarController();
   const formatter = getCalendarFormatter(calendar);
+  const [highlight, setHighlight] = useState<LegendKey | null>(null);
   const [cursor, setCursor] = useState(() => formatter.toMonthCursor(todayIso()));
 
   useEffect(() => {
@@ -72,6 +76,13 @@ export function MonthCalendar({ logs, insights, selected, onSelect }: Props) {
             : null);
           const isFertile = inRange(cell.iso, insights.fertileStart, insights.fertileEnd);
           const isOvulation = cell.iso === insights.ovulationDate;
+          const matches = {
+            legendPeriod: isPeriod,
+            legendPredicted: isPredicted,
+            legendFertile: isFertile,
+            legendOvulation: isOvulation,
+            legendLogged: Boolean(log),
+          };
           return (
             <button
               key={cell.iso}
@@ -81,7 +92,7 @@ export function MonthCalendar({ logs, insights, selected, onSelect }: Props) {
                 selected === cell.iso ? "border-accent" : "border-transparent"
               } ${cell.inCurrentMonth ? "bg-background" : "opacity-40"} ${
                 isPeriod ? "bg-period/20" : isPredicted ? "bg-predicted/20" : isFertile ? "bg-fertile/15" : ""
-              }`}
+              } ${highlight && (matches[highlight] ? "ring-2 ring-inset ring-accent" : "opacity-40")}`}
             >
               <span className="block font-medium">
                 {locale === "fa" ? cell.day.toLocaleString("fa-IR") : cell.day}
@@ -93,11 +104,17 @@ export function MonthCalendar({ logs, insights, selected, onSelect }: Props) {
         })}
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted">
-        <span>{t("calendar.legendPeriod")}</span>
-        <span>{t("calendar.legendPredicted")}</span>
-        <span>{t("calendar.legendFertile")}</span>
-        <span>{t("calendar.legendOvulation")}</span>
-        <span>{t("calendar.legendLogged")}</span>
+        {legendKeys.map((key) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={highlight === key}
+            className="rounded-full border border-line px-3 py-2 hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent/15"
+            onClick={() => setHighlight((current) => current === key ? null : key)}
+          >
+            {t(`calendar.${key}`)}
+          </button>
+        ))}
       </div>
     </section>
   );

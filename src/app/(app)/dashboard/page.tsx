@@ -5,9 +5,8 @@ import { useTranslation } from "react-i18next";
 import { SectionBanner } from "@/components/ui/SectionBanner";
 import { SoftIcon } from "@/components/ui/SoftIcon";
 import { StatusCard } from "@/components/ui/StatusCard";
-import { useThemeController } from "@/components/providers/ThemeProvider";
-import { PALETTES } from "@/lib/theme/palettes";
-import { MATURE_NAV_EMOJI, NAV_EMOJI } from "@/lib/theme/sections";
+import { useMaturePalette } from "@/hooks/useMaturePalette";
+import { NAV_EMOJI } from "@/lib/theme/sections";
 import { useDateLabel } from "@/hooks/useDateLabel";
 import { useInsights } from "@/hooks/useInsights";
 import { diffDays, todayIso } from "@/lib/calendar/iso";
@@ -16,16 +15,15 @@ export default function DashboardPage() {
   const { t } = useTranslation();
   const formatDate = useDateLabel();
   const { data, loading } = useInsights();
-  const { palette } = useThemeController();
+  const mature = useMaturePalette();
   const today = todayIso();
-  const icons = PALETTES[palette].audience === "mature" ? MATURE_NAV_EMOJI : NAV_EMOJI;
   const tiles = [
-    { href: "/calendar", key: "calendar", tone: "lavender" as const, icon: icons.calendar },
-    { href: "/log", key: "log", tone: "pink" as const, icon: icons.log },
-    { href: "/reminders", key: "reminders", tone: "peach" as const, icon: icons.reminders },
-    { href: "/stats", key: "stats", tone: "mint" as const, icon: icons.stats },
-    { href: "/history", key: "history", tone: "lavender" as const, icon: icons.history },
-    { href: "/prediction", key: "prediction", tone: "peach" as const, icon: icons.prediction },
+    { href: "/calendar", key: "calendar", tone: "lavender" as const, icon: NAV_EMOJI.calendar },
+    { href: "/log", key: "log", tone: "pink" as const, icon: NAV_EMOJI.log },
+    { href: "/reminders", key: "reminders", tone: "peach" as const, icon: NAV_EMOJI.reminders },
+    { href: "/stats", key: "stats", tone: "mint" as const, icon: NAV_EMOJI.stats },
+    { href: "/history", key: "history", tone: "lavender" as const, icon: NAV_EMOJI.history },
+    { href: "/prediction", key: "prediction", tone: "peach" as const, icon: NAV_EMOJI.prediction },
   ];
 
   if (loading || !data) {
@@ -43,7 +41,8 @@ export default function DashboardPage() {
       <SectionBanner section="dashboard" />
       <div className="soft-card rounded-[2rem] p-6">
         <p className="font-display text-3xl font-semibold">
-          {t("brand.name")} <span className="text-accent">♡</span>
+          {t("brand.name")}
+          {mature ? null : <span className="text-accent"> ♡</span>}
         </p>
         <p className="mt-1 text-sm text-muted">{t("brand.tagline")}</p>
         <h1 className="mt-5 text-2xl font-semibold">{t("dashboard.hello")}</h1>
@@ -57,8 +56,8 @@ export default function DashboardPage() {
             href={tile.href}
             className="soft-card flex flex-col items-center rounded-[1.6rem] px-3 py-5 text-center"
           >
-            <SoftIcon tone={tile.tone}>{tile.icon}</SoftIcon>
-            <span className="mt-3 text-sm font-medium">{t(`nav.${tile.key}`)}</span>
+            {mature ? null : <SoftIcon tone={tile.tone}>{tile.icon}</SoftIcon>}
+            <span className={`text-sm font-medium ${mature ? "" : "mt-3"}`}>{t(`nav.${tile.key}`)}</span>
           </Link>
         ))}
       </div>

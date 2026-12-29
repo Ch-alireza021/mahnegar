@@ -6,7 +6,7 @@ export function ChoiceCard({
   selected,
   onClick,
 }: {
-  icon: ReactNode;
+  icon?: ReactNode;
   label: string;
   selected: boolean;
   onClick: () => void;
@@ -22,9 +22,11 @@ export function ChoiceCard({
           : "border-line bg-surface/90 hover:bg-accent-soft/50"
       }`}
     >
-      <span className="flex h-10 items-center justify-center text-3xl leading-none" aria-hidden="true">
-        {icon}
-      </span>
+      {icon ? (
+        <span className="flex h-10 items-center justify-center text-3xl leading-none" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       <span className="text-sm font-semibold">{label}</span>
     </button>
   );
