@@ -2,8 +2,10 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useToast } from "@/components/providers/ToastProvider";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useMaturePalette } from "@/hooks/useMaturePalette";
+import { getResponseErrorKey } from "@/lib/http/responseError";
 import type { Reminder, ReminderType } from "@/types/domain";
 
 const DEFAULTS: Record<ReminderType, string> = {
@@ -13,10 +15,9 @@ const DEFAULTS: Record<ReminderType, string> = {
 
 export default function RemindersPage() {
   const { t } = useTranslation();
+  const showToast = useToast();
   const mature = useMaturePalette();
   const [items, setItems] = useState<Reminder[]>([]);
-  const [message, setMessage] = useState<string | null>(null);
-  const [permission, setPermission] = useState<string>("");
 
   useEffect(() => {
     void fetch("/api/reminders")
@@ -32,25 +33,44 @@ export default function RemindersPage() {
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    await fetch("/api/reminders", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        items: items.map((item) => ({
-          type: item.type,
-          time: item.time || DEFAULTS[item.type],
-          enabled: item.enabled,
-        })),
-      }),
-    });
-    setMessage(t("reminders.saved"));
+    try {
+      const response = await fetch("/api/reminders", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((item) => ({
+            type: item.type,
+            time: item.time || DEFAULTS[item.type],
+            enabled: item.enabled,
+          })),
+        }),
+      });
+      if (!response.ok) {
+        showToast({ variant: "error", message: t(await getResponseErrorKey(response)) });
+        return;
+      }
+    } catch {
+      showToast({ variant: "error", message: t("errors.network") });
+      return;
+    }
+    showToast({ variant: "success", message: t("reminders.saved") });
   }
 
   async function requestPermission() {
-    const result = await Notification.requestPermission();
-    setPermission(
-      result === "granted" ? t("reminders.permissionGranted") : t("reminders.permissionDenied"),
-    );
+    if (typeof Notification === "undefined") {
+      showToast({ variant: "info", message: t("reminders.permissionUnsupported") });
+      return;
+    }
+    try {
+      const result = await Notification.requestPermission();
+      const granted = result === "granted";
+      showToast({
+        variant: granted ? "success" : "info",
+        message: t(granted ? "reminders.permissionGranted" : "reminders.permissionDenied"),
+      });
+    } catch {
+      showToast({ variant: "error", message: t("errors.generic") });
+    }
   }
 
   return (
@@ -89,8 +109,6 @@ export default function RemindersPage() {
         <button type="button" onClick={() => void requestPermission()} className="h-12 rounded-full border border-line px-6">
           {t("reminders.permission")}
         </button>
-        {permission ? <p className="text-sm text-muted">{permission}</p> : null}
-        {message ? <p className="text-sm text-fertile">{message}</p> : null}
         <button type="submit" className="btn-primary">
           {t("reminders.save")}
         </button>

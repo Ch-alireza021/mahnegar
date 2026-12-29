@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useToast } from "@/components/providers/ToastProvider";
 import { todayIso } from "@/lib/calendar/iso";
 import type { CycleInsights } from "@/lib/cycle/insights";
 import type { DailyLog, Reminder } from "@/types/domain";
 
 export function ReminderWatcher() {
   const { t } = useTranslation();
-  const [message, setMessage] = useState<string | null>(null);
+  const showToast = useToast();
 
   useEffect(() => {
     let cancelled = false;
@@ -27,6 +28,8 @@ export function ReminderWatcher() {
         insights: CycleInsights;
       };
       const remindersPayload = (await remindersRes.json()) as { reminders: Reminder[] };
+      if (cancelled) return;
+
       const now = new Date();
       const current = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const today = todayIso();
@@ -53,9 +56,10 @@ export function ReminderWatcher() {
       }
 
       const text = due.join(" ");
-      setMessage(text);
-      if (Notification.permission === "granted") {
-        new Notification(t("reminders.inAppTitle"), { body: text });
+      const title = t("reminders.inAppTitle");
+      showToast({ variant: "info", title, message: text });
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        new Notification(title, { body: text });
       }
     }
 
@@ -65,19 +69,7 @@ export function ReminderWatcher() {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [t]);
+  }, [showToast, t]);
 
-  if (!message) {
-    return null;
-  }
-
-  return (
-    <div className="fixed inset-x-4 bottom-20 z-40 rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow)] md:bottom-6 md:start-auto md:end-6 md:w-80">
-      <p className="font-medium">{t("reminders.inAppTitle")}</p>
-      <p className="mt-1 text-sm text-muted">{message}</p>
-      <button type="button" className="mt-3 text-sm text-accent" onClick={() => setMessage(null)}>
-        {t("common.cancel")}
-      </button>
-    </div>
-  );
+  return null;
 }

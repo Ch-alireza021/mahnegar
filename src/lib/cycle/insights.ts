@@ -1,5 +1,5 @@
 import { addDays, compareIso, diffDays } from "@/lib/calendar/iso";
-import type { DailyLog, PeriodStatus } from "@/types/domain";
+import { FLOW_LEVELS, type DailyLog, type PeriodStatus } from "@/types/domain";
 
 export type CyclePeriod = {
   start: string;
@@ -173,13 +173,12 @@ export function moodCounts(logs: DailyLog[]) {
 }
 
 export function flowSeries(logs: DailyLog[]) {
-  const order = ["very_light", "light", "medium", "heavy", "very_heavy"];
   return logs
     .filter((log) => log.flow)
     .sort((a, b) => compareIso(a.date, b.date))
     .map((log) => ({
       date: log.date,
-      value: order.indexOf(log.flow ?? "medium") + 1,
+      value: FLOW_LEVELS.indexOf(log.flow ?? "medium"),
       flow: log.flow,
     }));
 }

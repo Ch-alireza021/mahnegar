@@ -2,9 +2,11 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useToast } from "@/components/providers/ToastProvider";
 import { ChoiceCard } from "@/components/ui/ChoiceCard";
 import { HotWaterBottleIcon } from "@/components/ui/HotWaterBottleIcon";
 import { useMaturePalette } from "@/hooks/useMaturePalette";
+import { getResponseErrorKey } from "@/lib/http/responseError";
 import {
   FLOW_EMOJI,
   MOOD_EMOJI,
@@ -30,14 +32,13 @@ type Props = {
 
 export function DailyLogForm({ date, onSaved }: Props) {
   const { t } = useTranslation();
+  const showToast = useToast();
   const mature = useMaturePalette();
   const [periodStatus, setPeriodStatus] = useState<PeriodStatus>("none");
   const [flow, setFlow] = useState<FlowLevel | "">("");
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
   const [mood, setMood] = useState<Mood | "">("");
   const [notes, setNotes] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     void fetch(`/api/logs?date=${date}`)
@@ -53,25 +54,28 @@ export function DailyLogForm({ date, onSaved }: Props) {
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
-    setError(null);
-    const response = await fetch("/api/logs", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        date,
-        periodStatus,
-        flow: periodStatus === "none" ? null : flow || null,
-        symptoms,
-        mood: mood || null,
-        notes: notes.trim() || null,
-      }),
-    });
-    if (!response.ok) {
-      const payload = (await response.json()) as { error?: string };
-      setError(t(`errors.${payload.error ?? "generic"}`));
+    try {
+      const response = await fetch("/api/logs", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date,
+          periodStatus,
+          flow: periodStatus === "none" ? null : flow || null,
+          symptoms,
+          mood: mood || null,
+          notes: notes.trim() || null,
+        }),
+      });
+      if (!response.ok) {
+        showToast({ variant: "error", message: t(await getResponseErrorKey(response)) });
+        return;
+      }
+    } catch {
+      showToast({ variant: "error", message: t("errors.network") });
       return;
     }
-    setMessage(t("log.saved"));
+    showToast({ variant: "success", message: t("log.saved") });
     onSaved?.();
   }
 
@@ -79,13 +83,22 @@ export function DailyLogForm({ date, onSaved }: Props) {
     if (!window.confirm(t("log.confirmDelete"))) {
       return;
     }
-    await fetch(`/api/logs?date=${date}`, { method: "DELETE" });
+    try {
+      const response = await fetch(`/api/logs?date=${date}`, { method: "DELETE" });
+      if (!response.ok) {
+        showToast({ variant: "error", message: t(await getResponseErrorKey(response)) });
+        return;
+      }
+    } catch {
+      showToast({ variant: "error", message: t("errors.network") });
+      return;
+    }
     setPeriodStatus("none");
     setFlow("");
     setSymptoms([]);
     setMood("");
     setNotes("");
-    setMessage(t("log.deleted"));
+    showToast({ variant: "success", message: t("log.deleted") });
     onSaved?.();
   }
 
@@ -176,9 +189,6 @@ export function DailyLogForm({ date, onSaved }: Props) {
           className="min-h-24 w-full rounded-2xl border border-line bg-background px-4 py-3"
         />
       </label>
-
-      {error ? <p className="text-sm text-accent-strong">{error}</p> : null}
-      {message ? <p className="text-sm text-fertile">{message}</p> : null}
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <button type="submit" className="btn-primary">

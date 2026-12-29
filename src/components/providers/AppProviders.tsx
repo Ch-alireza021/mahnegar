@@ -7,6 +7,7 @@ import { CalendarProvider } from "@/components/providers/CalendarProvider";
 import { HydrationGate } from "@/components/providers/HydrationGate";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { ToastProvider } from "@/components/providers/ToastProvider";
 import type { ReactNode } from "react";
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -16,7 +17,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <LocaleProvider>
           <CalendarProvider>
             <ThemeProvider>
-              <HydrationGate>{children}</HydrationGate>
+              <HydrationGate>
+                <ToastProvider>{children}</ToastProvider>
+              </HydrationGate>
             </ThemeProvider>
           </CalendarProvider>
         </LocaleProvider>

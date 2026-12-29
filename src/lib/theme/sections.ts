@@ -19,6 +19,7 @@ export const PERIOD_EMOJI = {
 } as const;
 
 export const FLOW_EMOJI = {
+  none: "☁️",
   very_light: "💧",
   light: "💦",
   medium: "🌊",

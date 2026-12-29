@@ -1,13 +1,13 @@
 "use client";
 
 import { signOut } from "next-auth/react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ChoiceCard } from "@/components/ui/ChoiceCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCalendarController } from "@/components/providers/CalendarProvider";
 import { useLocaleController } from "@/components/providers/LocaleProvider";
 import { useThemeController } from "@/components/providers/ThemeProvider";
+import { useToast } from "@/components/providers/ToastProvider";
 import { useMaturePalette } from "@/hooks/useMaturePalette";
 import { PALETTES, palettesForAudience, type PaletteId } from "@/lib/theme/palettes";
 import type { CalendarSystem, Locale } from "@/types/domain";
@@ -18,7 +18,7 @@ export default function SettingsPage() {
   const { calendar, setCalendar } = useCalendarController();
   const { palette, setPalette } = useThemeController();
   const mature = useMaturePalette();
-  const [message, setMessage] = useState<string | null>(null);
+  const showToast = useToast();
 
   return (
     <div className="space-y-6">
@@ -86,11 +86,10 @@ export default function SettingsPage() {
             ))}
           </div>
         </div>
-        {message ? <p className="text-sm text-fertile">{message}</p> : null}
         <button
           type="button"
           className="btn-primary"
-          onClick={() => setMessage(t("settings.saved"))}
+          onClick={() => showToast({ variant: "success", message: t("settings.saved") })}
         >
           {t("settings.save")}
         </button>

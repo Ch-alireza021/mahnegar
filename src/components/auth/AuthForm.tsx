@@ -7,6 +7,8 @@ import { FormEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { useLocaleController } from "@/components/providers/LocaleProvider";
+import { useToast } from "@/components/providers/ToastProvider";
+import { getResponseErrorKey } from "@/lib/http/responseError";
 import { defaultCalendarForLocale } from "@/types/domain";
 
 type Mode = "login" | "register";
@@ -15,12 +17,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { locale } = useLocaleController();
-  const [error, setError] = useState<string | null>(null);
+  const showToast = useToast();
   const [pending, setPending] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError(null);
     setPending(true);
 
     const form = new FormData(event.currentTarget);
@@ -32,11 +33,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
     try {
       if (mode === "register") {
         if (password.length < 8) {
-          setError(t("errors.passwordShort"));
+          showToast({ variant: "error", message: t("errors.passwordShort") });
           return;
         }
         if (password !== confirmPassword) {
-          setError(t("errors.passwordMismatch"));
+          showToast({ variant: "error", message: t("errors.passwordMismatch") });
           return;
         }
 
@@ -53,8 +54,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         });
 
         if (!response.ok) {
-          const payload = (await response.json()) as { error?: string };
-          setError(t(`errors.${payload.error ?? "generic"}`));
+          showToast({ variant: "error", message: t(await getResponseErrorKey(response)) });
           return;
         }
       }
@@ -66,14 +66,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
       });
 
       if (result?.error) {
-        setError(t("errors.invalidCredentials"));
+        showToast({ variant: "error", message: t("errors.invalidCredentials") });
         return;
       }
 
       router.push("/dashboard");
       router.refresh();
     } catch {
-      setError(t("errors.network"));
+      showToast({ variant: "error", message: t("errors.network") });
     } finally {
       setPending(false);
     }
@@ -131,7 +131,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
               </label>
             ) : null}
           </div>
-          {error ? <p className="mt-4 text-sm text-accent-strong">{error}</p> : null}
           <button
             type="submit"
             disabled={pending}

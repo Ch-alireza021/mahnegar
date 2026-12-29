@@ -22,6 +22,7 @@ export const PERIOD_STATUSES = [
 export type PeriodStatus = (typeof PERIOD_STATUSES)[number];
 
 export const FLOW_LEVELS = [
+  "none",
   "very_light",
   "light",
   "medium",

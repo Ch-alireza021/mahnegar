@@ -121,6 +121,7 @@
     "none": "No Period"
   },
   "flow": {
+    "none": "No bleeding",
     "very_light": "Very Light",
     "light": "Light",
     "medium": "Medium",
@@ -190,6 +191,7 @@
     "permission": "Allow browser notifications",
     "permissionGranted": "Browser notifications are enabled.",
     "permissionDenied": "Browser notifications were denied. In-app reminders still work.",
+    "permissionUnsupported": "This browser does not support desktop notifications. In-app reminders still work.",
     "duePeriod": "Your estimated period start is approaching.",
     "dueLog": "Remember to log today's details.",
     "inAppTitle": "MahNegar reminder"
@@ -250,6 +252,7 @@
     "loading": "Loading...",
     "save": "Save",
     "cancel": "Cancel",
+    "dismissNotification": "Dismiss notification",
     "back": "Back",
     "days": "days",
     "optional": "Optional"
